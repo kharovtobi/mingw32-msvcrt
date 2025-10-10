@@ -1,0 +1,9 @@
+# Main
+pkg/
+src/
+win32/
+*.tar*
+*.zip
+
+# not yet ready
+schedule-dispatch.yml

@@ -6,11 +6,13 @@ on:
     paths:
       - 'compile-mingw32.sh'
       - '.github/workflows/build.yml'
+      - '.github/workflows/main.yml'
   pull_request:
     paths:
       - 'compile-mingw32.sh'
       - '.github/workflows/build.yml'
-      
+      - '.github/workflows/main.yml'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,3 +43,15 @@ jobs:
           /opt/win32/bin/i586-w64-mingw32-g++ --version
           /opt/win32/bin/i686-w64-mingw32-gcc --version
           /opt/win32/bin/i686-w64-mingw32-g++ --version
+
+      - name: Package build output
+        run: |
+          cp -r /opt/win32 ./win32
+          tar -czf win32.tar.gz -C ./win32 .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mingw32-msvcrt
+          path: ./win32.tar.gz
+
